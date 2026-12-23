@@ -63,15 +63,34 @@ List<string> Unscramble(List<string> dict, string scramble)
         if (word.Length == scramble.Length)
         {
             char[] wordArr = word.ToCharArray();
-            
-            for (int i = 0; i < wordArr.Length; i++)
+
+            int correctIndex = 0;
+            for (int i = 0; i < scrambleArr.Length;)
             {
-                for (int j = 0; j < scrambleArr.Length; j++)
+                for (int j = 0; j < wordArr.Length; j++)
                 {
-                    
+                    if (scrambleArr[i] == wordArr[j])
+                    {
+                        SwapChars(scrambleArr, i, j);
+                    }
+                    else
+                    {
+                        j++;
+                    }
                 }
+            }
+
+            if (scrambleArr.Equals(wordArr))
+            {
+                matches.Add(word);
             }
         }
     }
-    return null;
+    return matches;
 }
+
+foreach (string match in Unscramble(dictionary, "seagull"))
+{
+    Console.WriteLine(match);
+}
+Console.WriteLine("Done!");

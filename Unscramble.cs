@@ -53,6 +53,6 @@ List<string> Unscramble(List<string> dict, string scramble)
 
         }
     }
-
+    Console.WriteLine();
     return null;
 }

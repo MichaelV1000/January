@@ -37,10 +37,23 @@ List<string> PutWordsIntoArray(string fileName)
 
 List<string> dictionary = PutWordsIntoArray("dictionary.txt");
 
+/// <summary>
+/// swaps two characters in an array
+/// </summary>
+/// <param name="chars"> the array of characters </param>
+/// <param name="index1"> index of the first character </param>
+/// <param name="index2"> index of the second character </param>
+void SwapChars(char[] chars, int index1, int index2)
+{
+    char temp = chars[index1];
+    chars[index1] = chars[index2];
+    chars[index2] = temp;
+}
+
 List<string> Unscramble(List<string> dict, string scramble)
 {
     List<string> matches = new();
-    char[] scrambleArr = scr
+    char[] scrambleArr = scramble.ToCharArray();
     foreach (string word in dict)
     {
         if (word == scramble)
@@ -50,9 +63,15 @@ List<string> Unscramble(List<string> dict, string scramble)
         if (word.Length == scramble.Length)
         {
             char[] wordArr = word.ToCharArray();
-
+            
+            for (int i = 0; i < wordArr.Length; i++)
+            {
+                for (int j = 0; j < scrambleArr.Length; j++)
+                {
+                    
+                }
+            }
         }
     }
-    Console.WriteLine();
     return null;
 }

@@ -27,15 +27,13 @@ List<string> PutWordsIntoArray(string fileName)
 
             if (realWord)
             {
-                words.Add(line);   
+                words.Add(line);
             }
         }
     }
 
     return words;
 }
-
-List<string> dictionary = PutWordsIntoArray("dictionary.txt");
 
 /// <summary>
 /// swaps two characters in an array
@@ -48,6 +46,14 @@ void SwapChars(char[] chars, int index1, int index2)
     char temp = chars[index1];
     chars[index1] = chars[index2];
     chars[index2] = temp;
+}
+
+void PrintArr<T>(T[] arr)
+{
+    foreach (T item in arr)
+    {
+        Console.Write(item);
+    }
 }
 
 List<string> Unscramble(List<string> dict, string scramble)
@@ -65,20 +71,41 @@ List<string> Unscramble(List<string> dict, string scramble)
             char[] wordArr = word.ToCharArray();
 
             int correctIndex = 0;
-            for (int i = 0; i < scrambleArr.Length;)
+            for (int i = 0; i < wordArr.Length;)
             {
-                for (int j = 0; j < wordArr.Length; j++)
+                int j;
+                for (j = 0; j < scrambleArr.Length; j++)
                 {
+                    //Console.Write("Word: ");
+                    //PrintArr<char>(wordArr);
+                    //Console.WriteLine();
+
+                    //Console.Write("Scramble: ");
+                    //PrintArr<char>(scrambleArr);
+                    //Console.WriteLine();
                     if (scrambleArr[i] == wordArr[j])
                     {
-                        SwapChars(scrambleArr, i, j);
-                    }
-                    else
-                    {
-                        j++;
+                        SwapChars(wordArr, i, j);
+                        break;
                     }
                 }
+
+                
+
+                if (j == scrambleArr.Length)
+                {
+                    break;
+                }
+
+                Console.WriteLine("i: " + i + " j: " + j);
+
+                if (scrambleArr[i] == wordArr[i])
+                {
+                    i++;
+                }
             }
+
+            Console.WriteLine("Terminated");
 
             if (scrambleArr.Equals(wordArr))
             {
@@ -89,8 +116,16 @@ List<string> Unscramble(List<string> dict, string scramble)
     return matches;
 }
 
+
+
+
+
+List<string> dictionary = PutWordsIntoArray("dictionary.txt");
+
+
 foreach (string match in Unscramble(dictionary, "seagull"))
 {
     Console.WriteLine(match);
 }
+
 Console.WriteLine("Done!");

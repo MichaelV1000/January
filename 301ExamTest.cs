@@ -1,28 +1,12 @@
-using System;
-using System.Text;
-using System.IO;
-
-string GetFirstCharacter(string fn)
+int addFive(int x)
 {
-    try
-    {
-        string[] lines = File.ReadAllLines(fn);
+    int total = x;
 
-        StringBuilder sb = new StringBuilder();
-        foreach (string line in lines)
-        {
-            if (line.Length > 0)
-            {
-                sb.Append(line[0]);
-            }
-        }
-        return sb.ToString();
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine("Error: " + ex);
-        return "";
-    }
+    total = total + x * 11;
+
+    total = total - 7 * x;
+
+    return total;
 }
 
-Console.WriteLine(GetFirstCharacter("words.txt"));
+Console.WriteLine(addFive(6));

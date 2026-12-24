@@ -69,6 +69,27 @@ int GetWordScore(string word)
     return score;
 }
 
+bool ArrEquals(char[] arr1, char[] arr2)
+{
+    bool eq = true;
+    if (arr1.Length == arr2.Length)
+    {
+        for (int i = 0; i < arr1.Length; i++)
+        {
+            if (arr1[i] != arr2[i])
+            {
+                eq = false;
+            }
+        }
+    }
+    else
+    {
+        eq = false;
+    }
+
+    return eq;
+}
+
 List<string> Unscramble(List<string> dict, string scramble)
 {
     List<string> matches = new();
@@ -122,7 +143,7 @@ List<string> Unscramble(List<string> dict, string scramble)
                 }
             }
 
-            if (scrambleArr.Equals(wordArr))
+            if (ArrEquals(wordArr, scrambleArr))
             {
                 matches.Add(word);
             }
@@ -141,4 +162,17 @@ List<string> dictionary = PutWordsIntoArray("dictionary.txt");
 foreach (string match in Unscramble(dictionary, "shelf"))
 {
     Console.WriteLine(match);
+}
+
+char[] arr1 = { 'a', 'b', 'c' };
+
+char[] arr2 = { 'a', 'b', 'c' };
+
+if (arr1.Equals(arr2))
+{
+    Console.WriteLine(true);
+}
+else
+{
+    Console.WriteLine(false);
 }

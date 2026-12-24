@@ -69,11 +69,6 @@ int GetWordScore(string word)
     return score;
 }
 
-string Word(char[] letters)
-{
-    StringBuilder sb = new StringBuilder();
-}
-
 List<string> Unscramble(List<string> dict, string scramble)
 {
     List<string> matches = new();
